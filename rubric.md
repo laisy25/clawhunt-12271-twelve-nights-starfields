@@ -145,5 +145,7 @@
 - **判定单位**：以 `rubric.md` 的 34 条 + P0 六项为验收 checklist；自动化断言之外，V1–V7 需验收方对照 `input/design/design-*.png` 与 `tokens.json` 目检。
 - **证据优先级**：独立 oracle（`tests/oracle.py`，只读原始数据）> 自动化断言（`evidence/tests.txt`）> 截图与导出样例（`evidence/`）> 文档描述。
 - **可复跑**：`python -m pytest -q` 应得到 `43 passed`；`python input/generate.py --check`、`python input/design/make_design.py --check`、`python tests/manifest.py --check` 全部通过。
+- **可执行判定**：`python tests/dump_oracle.py` 重算 `evidence/oracle.txt`，按节对照：§1 全场与 KPI → Q4/Q5；§2 变幅序 → Q2；§3 档案 → Q3；§4 逐夜聚合与象限 → Q7；§5 96 个相位 → Q1；§6 60 条看点 → Q6；§7 CSV 抽查 → Q9；§8 并列与极值 → Q3。**「达可交付水准」的界限**：`python -m pytest -q` 全绿（43 passed）且 §6 的 P0-1…P0-6 全部用例通过、§2 判定总表无「否」项；任一项不满足即未达交付水准。
+- **验收范围**：自动验收以桌面 Chromium（实测 151.0.7922.34）+ 1440×960 / 390×844 视口为范围；Linux / macOS、Firefox / WebKit、真机不在自动验收范围（未跑，如实声明，见 README 跨环境说明与 SOURCES §5）；验收方可在对应环境执行 `python -m pytest -q` 复跑（预期同样 43 passed），或手动打开 `reference/index.html` 核对最小验收。
 - **未验证范围**（如实声明，不扣分但不得伪造）：Linux / macOS 实跑、Firefox / WebKit、真机、Docker / 云端 CI、屏幕阅读器实测；本机为 Windows 11 + Chromium 151，跨环境复跑命令与预期见 `README.md`。
 - **允许的差异**：系统字体回退导致像素级差异（以 token/结构/断言为准）；不同机器重建设计稿的字节差异（同机同 Chromium 下 `make_design.py --check` 逐字节一致）；非本机时钟的动画帧抖动（测试使用虚拟时钟，断言时长与中帧区间而非逐帧）。
