@@ -1,0 +1,12 @@
+# 十二夜星野 · 交付仓库忽略项（临时/缓存/本地工作目录）
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+tmp/
+.venv/
+venv/
+node_modules/
+.DS_Store
+Thumbs.db
+*.log

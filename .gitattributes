@@ -1,0 +1,11 @@
+# 十二夜星野 · 交付仓库行尾与二进制约定
+# 文本（代码/文档/CSV 原始数据/JSON/SVG）统一 LF；CSV 导出样例含 BOM+CRLF，按原始字节保存。
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.woff binary
+*.woff2 binary
+evidence/export-sample.csv binary

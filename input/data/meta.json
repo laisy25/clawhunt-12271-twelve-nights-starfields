@@ -1,0 +1,82 @@
+{
+  "observatory": "云岭天文台",
+  "program": "2026 秋季变星监测",
+  "season": "2026 秋季",
+  "mjd_night1": 61329.0,
+  "night_step_days": 2,
+  "nights": [
+    {
+      "night": 1,
+      "date": "2026-10-16",
+      "weekday": "周五",
+      "moon_pct": 7
+    },
+    {
+      "night": 2,
+      "date": "2026-10-18",
+      "weekday": "周日",
+      "moon_pct": 19
+    },
+    {
+      "night": 3,
+      "date": "2026-10-20",
+      "weekday": "周二",
+      "moon_pct": 34
+    },
+    {
+      "night": 4,
+      "date": "2026-10-22",
+      "weekday": "周四",
+      "moon_pct": 51
+    },
+    {
+      "night": 5,
+      "date": "2026-10-24",
+      "weekday": "周六",
+      "moon_pct": 67
+    },
+    {
+      "night": 6,
+      "date": "2026-10-26",
+      "weekday": "周一",
+      "moon_pct": 82
+    },
+    {
+      "night": 7,
+      "date": "2026-10-28",
+      "weekday": "周三",
+      "moon_pct": 93
+    },
+    {
+      "night": 8,
+      "date": "2026-10-30",
+      "weekday": "周五",
+      "moon_pct": 98
+    },
+    {
+      "night": 9,
+      "date": "2026-11-01",
+      "weekday": "周日",
+      "moon_pct": 92
+    },
+    {
+      "night": 10,
+      "date": "2026-11-03",
+      "weekday": "周二",
+      "moon_pct": 78
+    },
+    {
+      "night": 11,
+      "date": "2026-11-05",
+      "weekday": "周四",
+      "moon_pct": 59
+    },
+    {
+      "night": 12,
+      "date": "2026-11-07",
+      "weekday": "周六",
+      "moon_pct": 38
+    }
+  ],
+  "disclaimer": "全部恒星、星座、周期、观测值与文案均为虚构合成，仅用于出题与评测，不得作为真实天文数据引用。"
+}

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="十二夜星野 · 2026 云岭天文台变星监测手记：8 颗虚构变星 × 12 个观测夜，96 次测光在五种视图间连续变形切换的离线数据故事。">
+  <title>十二夜星野 · 2026 云岭天文台变星监测手记</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-view="light" data-night="1" data-star="" data-animating="false" data-playing="false" data-ready="false">
+  <a class="skip" href="#main">跳到主要内容</a>
+  <div class="sky" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="18.5" fill="none" stroke="rgba(246,197,107,0.38)" stroke-width="1"/>
+          <path d="M9 24 L15 14 L22 19 L28 9 L33 16" fill="none" stroke="rgba(246,197,107,0.75)" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="9" cy="24" r="2.1" fill="#F6C56B"/><circle cx="15" cy="14" r="2.4" fill="#7FD3E6"/>
+          <circle cx="22" cy="19" r="1.9" fill="#F08E7E"/><circle cx="28" cy="9" r="2.3" fill="#FF9F5A"/>
+          <circle cx="33" cy="16" r="1.8" fill="#86DDA6"/>
+        </svg>
+        <div class="brand-text">
+          <b>云岭天文台</b>
+          <span>YUNLING OBSERVATORY · 变星监测手记</span>
+        </div>
+      </div>
+      <div class="topbar-meta">
+        <span class="pill">2026 秋季观测季 · 10/16–11/07</span>
+        <span class="pill pill-ghost">虚构合成数据</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-star" aria-hidden="true">✦</span> OBSERVING LOG · 2026 AUTUMN · 12 NIGHTS / 8 VARIABLES</p>
+        <h1>十二夜星野<span class="h1-dot">。</span></h1>
+        <p class="lede">8 颗变星、12 个观测夜、96 次测光。同一批数据，五种看法：光变、相位、色等、视宁、观测历。切换时，96 枚星点会从原地走向下一张图——像星轨，不像翻页。</p>
+      </div>
+      <div class="hero-note">
+        <svg class="hero-plot" viewBox="0 0 260 116" aria-hidden="true">
+          <circle cx="130" cy="58" r="52" fill="none" stroke="rgba(147,160,196,0.20)" stroke-width="1" stroke-dasharray="2 5"/>
+          <circle cx="130" cy="58" r="34" fill="none" stroke="rgba(147,160,196,0.14)" stroke-width="1"/>
+          <line x1="64" y1="58" x2="196" y2="58" stroke="rgba(147,160,196,0.16)" stroke-width="1"/>
+          <line x1="130" y1="6" x2="130" y2="110" stroke="rgba(147,160,196,0.16)" stroke-width="1"/>
+          <path d="M54 74 L86 38 L108 66 L132 28 L158 62 L178 42 L206 70" fill="none" stroke="rgba(246,197,107,0.36)" stroke-width="1.1" stroke-linejoin="round"/>
+          <circle cx="54" cy="74" r="3.2" fill="#86DDA6"/><circle cx="86" cy="38" r="4.4" fill="#F6C56B"/>
+          <circle cx="108" cy="66" r="3.6" fill="#7FD3E6"/><circle cx="132" cy="28" r="3.8" fill="#F2A6C8"/>
+          <circle cx="158" cy="62" r="3.4" fill="#B7A4F5"/><circle cx="178" cy="42" r="4.8" fill="#FF9F5A"/>
+          <circle cx="206" cy="70" r="3.2" fill="#8FB8F5"/><circle cx="70" cy="26" r="2.6" fill="#F08E7E"/>
+          <path d="M86 38 L70 26 L108 66" fill="none" stroke="rgba(246,197,107,0.22)" stroke-width="1"/>
+          <path d="M178 42 L158 62 L206 70" fill="none" stroke="rgba(246,197,107,0.22)" stroke-width="1"/>
+        </svg>
+        <p><b>2026-10-16 → 11-07</b></p>
+        <p>十二夜 · 每 2 天一夜 · 8 颗变星 · 96 次测光</p>
+        <p class="muted">全部恒星、星座、周期与观测值均为虚构，仅用于出题与评测。</p>
+      </div>
+    </section>
+
+    <section class="kpis" aria-label="观测季关键读数" data-testid="kpis">
+      <article class="kpi">
+        <p class="kpi-label">测光总数</p>
+        <p class="kpi-value"><span data-testid="kpi-count">—</span></p>
+        <p class="kpi-sub" data-testid="kpi-count-sub">—</p>
+      </article>
+      <article class="kpi">
+        <p class="kpi-label">累计曝光</p>
+        <p class="kpi-value"><span data-testid="kpi-frames">—</span></p>
+        <p class="kpi-sub" data-testid="kpi-frames-sub">—</p>
+      </article>
+      <article class="kpi">
+        <p class="kpi-label">平均视宁</p>
+        <p class="kpi-value"><span data-testid="kpi-seeing">—</span></p>
+        <p class="kpi-sub" data-testid="kpi-seeing-sub">—</p>
+      </article>
+      <article class="kpi">
+        <p class="kpi-label">最亮一测</p>
+        <p class="kpi-value"><span data-testid="kpi-brightest">—</span></p>
+        <p class="kpi-sub" data-testid="kpi-brightest-sub">—</p>
+      </article>
+      <article class="kpi">
+        <p class="kpi-label">最暗一测</p>
+        <p class="kpi-value"><span data-testid="kpi-faintest">—</span></p>
+        <p class="kpi-sub" data-testid="kpi-faintest-sub">—</p>
+      </article>
+      <article class="kpi">
+        <p class="kpi-label">最大变幅</p>
+        <p class="kpi-value"><span data-testid="kpi-amp">—</span></p>
+        <p class="kpi-sub" data-testid="kpi-amp-sub">—</p>
+      </article>
+    </section>
+
+    <main id="main" class="main">
+      <section class="panel chart-panel" aria-labelledby="chart-heading">
+        <div class="chart-head">
+          <div class="chart-head-copy">
+            <p class="eyebrow" data-testid="view-eyebrow">视图 1 / 5</p>
+            <h2 id="chart-heading" data-testid="chart-title">光变 · 第 1 夜（10/16）</h2>
+            <p class="chart-sub" data-testid="view-subtitle">—</p>
+          </div>
+          <div class="tabs" role="tablist" aria-label="切换图表视图" data-testid="view-tabs">
+            <button type="button" role="tab" id="tab-light" data-testid="view-tab" data-view="light" aria-selected="true" aria-controls="chart" tabindex="0">光变</button>
+            <button type="button" role="tab" id="tab-phase" data-testid="view-tab" data-view="phase" aria-selected="false" aria-controls="chart" tabindex="-1">相位</button>
+            <button type="button" role="tab" id="tab-cmd" data-testid="view-tab" data-view="cmd" aria-selected="false" aria-controls="chart" tabindex="-1">色等</button>
+            <button type="button" role="tab" id="tab-seeing" data-testid="view-tab" data-view="seeing" aria-selected="false" aria-controls="chart" tabindex="-1">视宁</button>
+            <button type="button" role="tab" id="tab-log" data-testid="view-tab" data-view="log" aria-selected="false" aria-controls="chart" tabindex="-1">观测历</button>
+          </div>
+        </div>
+
+        <div class="chart-wrap" data-testid="chart-wrap" tabindex="0"
+             aria-label="图表区域：左右方向键切换观测夜，空格播放或暂停，数字键 1 到 5 切换视图，Esc 取消选中">
+          <svg id="chart" data-testid="chart" role="img" aria-labelledby="chart-heading chart-desc" xmlns="http://www.w3.org/2000/svg">
+            <desc id="chart-desc">2026 秋季 8 颗虚构变星 × 12 个观测夜的 96 次测光，五种视图可切换并连续变形过渡。</desc>
+            <g id="band-layer"></g>
+            <g id="static-layers"></g>
+            <g id="line-layer"></g>
+            <g id="mark-layer"></g>
+          </svg>
+          <div class="tooltip" data-testid="tooltip" role="tooltip" hidden></div>
+        </div>
+
+        <p class="hint" data-testid="view-hint">—</p>
+
+        <div class="controls">
+          <div class="night-group" role="radiogroup" aria-label="选择观测夜" data-testid="night-group"></div>
+          <div class="play-group">
+            <button type="button" class="btn btn-play" data-testid="play-toggle" aria-pressed="false">▶ 播放</button>
+            <label class="speed">速度
+              <select data-testid="speed-select" aria-label="播放速度">
+                <option value="0.5">0.5×</option>
+                <option value="1" selected>1×</option>
+                <option value="2">2×</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="legend-row">
+          <span class="legend-caption">变幅降序</span>
+          <div class="legend" data-testid="legend" role="group" aria-label="变星图例：点击选中或取消"></div>
+        </div>
+
+        <div class="chart-foot">
+          <p class="live" data-testid="live-status" role="status" aria-live="polite"></p>
+          <p class="source-note">数据：云岭天文台 2026 秋季变星监测（虚构合成）· 96 次测光</p>
+        </div>
+      </section>
+
+      <aside class="side">
+        <section class="card insight-card" aria-labelledby="insight-heading">
+          <h2 id="insight-heading"><span class="dot" aria-hidden="true"></span>本期看点</h2>
+          <p class="insight" data-testid="insight">—</p>
+          <p class="insight-note">数字随视图与观测夜更新；口径见页脚与数据表。</p>
+        </section>
+
+        <section class="card star-card" aria-labelledby="star-heading">
+          <div class="card-head">
+            <h2 id="star-heading">变星档案</h2>
+            <span class="chip" data-testid="star-chip">变幅之首</span>
+          </div>
+          <div data-testid="star-detail" data-star="s7">
+            <p class="muted">点击图例或图中标记，查看单颗变星的十二夜轨迹。</p>
+          </div>
+        </section>
+
+        <section class="card export-card" aria-labelledby="export-heading">
+          <h2 id="export-heading">带走这一页</h2>
+          <div class="export-actions">
+            <button type="button" class="btn" data-testid="export-svg">导出当前视图 SVG</button>
+            <button type="button" class="btn" data-testid="export-csv">导出数据 CSV</button>
+            <button type="button" class="btn btn-ghost" data-testid="copy-link">复制链接</button>
+          </div>
+          <p class="status" data-testid="link-status" role="status" aria-live="polite"></p>
+          <p class="muted small">SVG 为 1200×840 自包含海报；CSV 为 96 行 × 14 列，UTF-8 BOM + CRLF，全字段引号。</p>
+        </section>
+      </aside>
+    </main>
+
+    <section class="panel table-panel" aria-labelledby="table-heading">
+      <div class="table-head">
+        <div>
+          <h2 id="table-heading">观测数据表</h2>
+          <p class="muted small">96 行 = 8 颗变星 × 12 夜；按观测夜升序 → 星表编号升序。屏幕阅读器可用此表替代图形。</p>
+        </div>
+        <button type="button" class="btn btn-ghost" data-testid="table-toggle" aria-expanded="false" aria-controls="data-table-wrap">展开数据表</button>
+      </div>
+      <div class="table-wrap" id="data-table-wrap" data-testid="data-table-wrap" hidden>
+        <table data-testid="data-table">
+          <caption>云岭天文台 2026 秋季变星监测（虚构合成）· 96 次测光 × 14 列 · 相位由周期与历元实时折叠</caption>
+          <thead>
+            <tr>
+              <th scope="col">星名</th><th scope="col">星座</th><th scope="col">类型</th><th scope="col">观测夜</th>
+              <th scope="col">日期</th><th scope="col">星期</th><th scope="col">视星等(等)</th><th scope="col">测光误差(等)</th>
+              <th scope="col">色指数(B−V)</th><th scope="col">大气质量</th><th scope="col">视宁度(″)</th><th scope="col">曝光帧数</th>
+              <th scope="col">相位</th><th scope="col">月相(%)</th>
+            </tr>
+          </thead>
+          <tbody data-testid="table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p><b>口径</b>：相位 = ((观测夜 MJD − 历元 MJD) mod 周期) ÷ 周期，MJD 自 61329.0 起每 2 天一夜；变幅 = 12 夜最暗星等 − 最亮星等（保留 1 位）；最亮/最暗并列时取较早夜，跨星并列取星表编号靠前者；均值保留 2 位（half-up）；变幅序为竞争排名（变幅降序、并列同名次、后续跳号）；认知参考线与象限阈值取全场均值。星等越小越亮（反向轴）。</p>
+      <p><b>来源与授权</b>：全部恒星、星座、周期、观测值、文案与代码为原创虚构，AI 辅助制作；正式交付后以 MIT 授权（明确覆盖 AI 模型训练、评测与改写加工）。见仓库 SOURCES.md / LICENSE。无外部请求、无第三方库、无真实天文数据。</p>
+    </footer>
+  </div>
+
+  <div class="toast" data-testid="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
