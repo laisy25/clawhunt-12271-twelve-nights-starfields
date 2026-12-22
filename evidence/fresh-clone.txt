@@ -45,4 +45,4 @@ $ C:\Users\36315\AppData\Local\Programs\Python\Python314\python.exe -m pytest -q
   - `python input/design/make_design.py --check` → `[ok] 设计稿与参考成品默认视图逐字节一致（2 个文件）`
   - `python tests/manifest.py --check` → `[ok] MANIFEST.sha256 与磁盘一致（53 个文件）`
   - `python -m pytest -q` → `43 passed in 107.59s`
-- 说明：本记录回填后清单仍为 53 个文件；回填提交（HEAD）再次 clone 复核 `manifest --check` 一致、`pytest -q` 43 passed（记录在交付处置与投标复盘）。
+- 说明：本记录回填后清单仍为 53 个文件；回填提交（`6bb326a`）再次 clone 复核 `manifest --check` 一致、`pytest -q` 43 passed（记录在交付处置与投标复盘）。其后仅补充文档（验收范围 / 可执行判定 / 与 #12278 逐项对照），不改代码、数据、设计稿与测试；其后各文档提交的 clone 复核见交付处置与投标复盘。
