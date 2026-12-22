@@ -149,7 +149,7 @@ python identify.py ../另一个同结构题包          # 若 brief / data / key
 python tests/cross_check.py --out evidence/cross-check.txt ../clawhunt-*
 ```
 
-`identify.py` 针对本包结构（`brief.md` + `input/data/` 三文件）；跨结构用 `tests/cross_check.py` 做文件级 SHA-256。当前结果：与交付时本机可得的全部同批题包（`../clawhunt-*`，不含本包）逐字节相同的文件为 **0**（见 `evidence/cross-check.txt`，逐包列出文件数与相同数）；题面、数据、参考成品、测试与文档均为独立内容。场景、数据、视图、交互机制与难度来源的差异见 `SOURCES.md` §3；文字改写、换行变化与语义近似需由验收方结合题面与机制人工判断，请只与有权查看的原件比较。
+`identify.py` 针对本包结构（`brief.md` + `input/data/` 三文件）；跨结构用 `tests/cross_check.py` 做文件级 SHA-256。当前结果：与交付时本机可得的全部 **51 个**同批题包（`../clawhunt-*`，不含本包；2026-12-22 快照）逐字节相同的文件为 **0**（见 `evidence/cross-check.txt`，逐包列出文件数与相同数）；题面、数据、参考成品、测试与文档均为独立内容。场景、数据、视图、交互机制与难度来源的差异见 `SOURCES.md` §3；文字改写、换行变化与语义近似需由验收方结合题面与机制人工判断，请只与有权查看的原件比较。
 
 ## 八、来源、授权与验证范围
 

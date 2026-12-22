@@ -6,7 +6,7 @@
 - **场景**：图表切换过渡 · Visual Coding SVG 与动画 · 专家。
 - **选题**：虚构「云岭天文台」2026 秋季变星监测——8 颗虚构变星 × 12 个观测夜 = 96 次测光，在**光变 / 相位 / 色等 / 视宁 / 观测历**五视图间连续变形（视图 620ms、换夜 480ms，可打断、可播放、可导出）。
 - **交付坐标**：`https://github.com/laisy25/clawhunt-12271-twelve-nights-starfields`（public，MIT）。
-- **去重**：与 50 个本机可得同批题包逐文件 SHA-256 比对，逐字节相同 **0** 个（见 §5）。
+- **去重**：与 51 个本机可得同批题包逐文件 SHA-256 比对，逐字节相同 **0** 个（见 §5）。
 
 ## 2. 环境与结果
 
@@ -17,7 +17,7 @@
 | 数据复现 | `python input/generate.py --check` → 4 个文件逐字节一致（96 行 = 8 星 × 12 夜） |
 | 设计稿 | `python input/design/make_design.py --check` → 2 个文件逐字节一致（1440×960 / 390×844） |
 | 独立复算 | `python tests/dump_oracle.py` → `evidence/oracle.txt`（160 行：KPI、变幅序、8 档案、逐夜聚合、96 相位、60 看点、CSV 抽查、边界） |
-| 指纹/去重 | `python identify.py` 三列 SHA-256；`tests/cross_check.py` 对 50 个同批题包：逐字节相同 **0** 个（`evidence/cross-check.txt`） |
+| 指纹/去重 | `python identify.py` 三列 SHA-256；`tests/cross_check.py` 对 51 个同批题包：逐字节相同 **0** 个（`evidence/cross-check.txt`） |
 | 清单 | `python tests/manifest.py --check` → 与磁盘一致（文件数见 `evidence/MANIFEST.sha256`） |
 | fresh clone | `evidence/fresh-clone.txt`：`git clone --depth 1` 到新目录后 `generate --check` / `make_design --check` / `pytest -q`（43 passed）/ `manifest --check` 通过 |
 
@@ -36,14 +36,14 @@
 ## 4. 证据清单（`evidence/`）
 
 - `tests.txt`：`python -m pytest -q` 实跑 **43 passed**；
-- `oracle.txt`：独立复算全文；`identify.txt`：三列指纹；`cross-check.txt`：50 个同批题包逐文件比对（0 相同）；`fresh-clone.txt`：fresh clone 复核；
+- `oracle.txt`：独立复算全文；`identify.txt`：三列指纹；`cross-check.txt`：51 个同批题包逐文件比对（0 相同）；`fresh-clone.txt`：fresh clone 复核；
 - `desktop-{light,phase,cmd,seeing,log}.png`、`desktop-log-n8.png`（1440×960）；`mobile-light-full.png`、`mobile-log-full.png`（390×844，DPR2 全页）；
 - `export-{light-n1,phase-n3,cmd-n8,seeing-n9,log-n8}.svg`（1200×840）；`export-log-render.png`（独立渲染）；`export-sample.csv`（96×14）；
 - `MANIFEST.sha256`：包内文件逐项 SHA-256。
 
 ## 5. 去重与差异
 
-- 50 个同批题包逐文件 SHA-256：逐字节相同 **0** 个（`evidence/cross-check.txt` 逐包列出文件数与相同数）。
+- 51 个同批题包逐文件 SHA-256：逐字节相同 **0** 个（`evidence/cross-check.txt` 逐包列出文件数与相同数）。
 - 主题/数据/五视图/口径/视觉/动效与同批 #12278 票房、#12277 潮汐、#12275 窑火、#12274 轨交、#12272 啤酒均不同；详见 `SOURCES.md` §3 差异表。
 - `identify.py` 指纹：brief/data/key 三列见 `evidence/identify.txt`。
 

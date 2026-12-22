@@ -7,7 +7,7 @@
 口径：
   - 逐文件 SHA-256；跳过 .git / __pycache__ / .pytest_cache / node_modules / .venv / tmp / pip-*；
   - 仅当「相对路径 + 哈希」同时相同才计入相同文件（同名不同内容不算）；
-  - 本包不参与与自身的比对；evidence/cross-check.txt 本身不计入。
+  - 本包不参与与自身的比对；evidence/cross-check.txt 与 evidence/MANIFEST.sha256 不计入（避免清单/比对表互相引用）。
 """
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKIP_DIRS = {".git", "__pycache__", ".pytest_cache", "node_modules", ".venv", "tmp"}
-SKIP_REL = {"evidence/cross-check.txt"}
+SKIP_REL = {"evidence/cross-check.txt", "evidence/MANIFEST.sha256"}
 
 
 def sha256(data: bytes) -> str:

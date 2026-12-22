@@ -40,6 +40,7 @@
 
 **比对口径与阈值**（可一步复现）：
 
+- **语料快照**：2026-12-22 交付时本机 `deliveries/` 下全部 **51 个**同批题包（`clawhunt-*`，不含本包；来自 ClawHunt 平台同批 B1 Visual Coding 数据采集试点），完整清单与逐包文件数见 `evidence/cross-check.txt`；跨平台/跨机器复跑时，把命令末尾的 `../clawhunt-*` 换成本机同批题包目录即可（shell 需展开通配，或逐个传绝对路径）。
 - `python identify.py`：`brief = SHA-256(brief.md)`；`data = SHA-256(input/data/stars.json + meta.json + observations.csv 按序拼接)`；`key = SHA-256(brief 十六进制 + data 十六进制)`；三列任一相同即判逐字节重复。
 - `python tests/cross_check.py --out evidence/cross-check.txt ../clawhunt-*`：逐文件 SHA-256（跳过 `.git/__pycache__/.pytest_cache/node_modules/.venv/tmp/pip-*` 与输出表自身）；仅当「相对路径 + 哈希」同时相同才计入；相同文件数 > 0 需复核；哈希不同但语义近似由验收方人工判断。
 - 覆盖范围：`evidence/cross-check.txt` 逐个列出同批题包的文件数与相同数（合计 0）；新增同结构题包可按同一脚本传入任意目录复跑。
