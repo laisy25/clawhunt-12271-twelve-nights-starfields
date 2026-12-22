@@ -1,1 +1,2 @@
-# fresh clone 复核记录（占位，待首次 clone 后填写）
+# fresh clone 复核记录（占位，待首次 fresh clone 后写入真实输出）
+# 说明：本文件为 fresh clone 复核记录；将在首次 clone 验证后替换为真实命令输出。
