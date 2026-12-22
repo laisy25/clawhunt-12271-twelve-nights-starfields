@@ -281,8 +281,8 @@ def clock_app(browser):
     page.clock.install()
     a = App(page, errors, requests, clock=True).goto()
     page.wait_for_timeout(120)
-    # 冻结虚拟时钟：此后只有 run_for() 推进时间，动画/播放完全确定。
-    page.clock.pause_at(page.evaluate("new Date().toISOString()"))
+    # 冻结虚拟时钟：先把目标设在当前假时钟的 +5s（避免 pause_at 目标落在过去），此后只有 run_for() 推进时间。
+    page.clock.pause_at(page.evaluate("new Date(Date.now() + 5000).toISOString()"))
     yield a
     assert not a.errors, f"页面出现错误：{a.errors}"
     ctx.close()
@@ -309,7 +309,7 @@ def reduced_app(browser):
     page.clock.install()
     a = App(page, errors, requests, clock=True).goto()
     page.wait_for_timeout(120)
-    page.clock.pause_at(page.evaluate("new Date().toISOString()"))
+    page.clock.pause_at(page.evaluate("new Date(Date.now() + 5000).toISOString()"))
     yield a
     assert not a.errors, f"页面出现错误：{a.errors}"
     ctx.close()
